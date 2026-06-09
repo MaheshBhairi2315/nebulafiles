@@ -1,0 +1,6 @@
+{ "title": "NebulaFiles Overview", "schemaVersion": 39, "panels": [
+  { "title": "Capacity used", "type": "gauge" },
+  { "title": "IOPS by protocol", "type": "timeseries" },
+  { "title": "Replication lag", "type": "timeseries" },
+  { "title": "Active SMB/NFS sessions", "type": "stat" }
+] }

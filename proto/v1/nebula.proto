@@ -1,0 +1,29 @@
+syntax = "proto3";
+package nebula.v1;
+option go_package = "github.com/MaheshBhairi2315/nebula-files/proto/v1;nebulav1";
+
+// Share is a managed SMB/NFS file share backed by the storage core.
+message Share {
+  string id = 1;
+  string name = 2;
+  enum Protocol { SMB = 0; NFS = 1; MULTIPROTOCOL = 2; }
+  Protocol protocol = 3;
+  string path = 4;
+  int64 quota_bytes = 5;
+  bool distributed = 6;        // sharded across nodes (Nutanix-style)
+  string replication_policy = 7; // SeaweedFS policy, e.g. "010"
+}
+
+message Snapshot {
+  string id = 1;
+  string share_id = 2;
+  string created_at = 3;
+  string label = 4;
+  int64 size_bytes = 5;
+}
+
+service ShareService {
+  rpc CreateShare(Share) returns (Share);
+  rpc GetShare(Share) returns (Share);
+  rpc CreateSnapshot(Snapshot) returns (Snapshot);
+}

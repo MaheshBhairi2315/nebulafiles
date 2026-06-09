@@ -1,0 +1,18 @@
+groups:
+  - name: nebula-files
+    rules:
+      - alert: NodeDown
+        expr: up == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "NebulaFiles target {{ $labels.instance }} is down" }
+      - alert: HighCapacityUsage
+        expr: nebula_volume_used_ratio > 0.85
+        for: 10m
+        labels: { severity: warning }
+        annotations: { summary: "Volume capacity above 85%" }
+      - alert: ReplicationLagHigh
+        expr: nebula_replication_lag_seconds > 900
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "Replication lag > 15m for {{ $labels.share }}" }

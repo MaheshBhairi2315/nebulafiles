@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: seaweedfs-volume
+  namespace: nebula
+spec:
+  serviceName: seaweedfs-volume
+  replicas: 3
+  selector: { matchLabels: { app.kubernetes.io/name: seaweedfs-volume } }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: seaweedfs-volume }
+    spec:
+      containers:
+        - name: volume
+          image: chrislusf/seaweedfs:latest
+          args: ["volume", "-mserver=seaweedfs-master:9333", "-dir=/data"]
+          volumeMounts: [{ name: data, mountPath: /data }]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources: { requests: { storage: 100Gi } }

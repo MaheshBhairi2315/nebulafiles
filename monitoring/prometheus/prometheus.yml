@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: nebula-services
+    static_configs:
+      - targets:
+          - api-gateway:8080
+          - metadata-service:8081
+          - auth-service:8082
+          - protocol-gateway:8083
+          - snapshot-service:8084
+          - replication-service:8085
+  - job_name: seaweedfs
+    static_configs:
+      - targets: ["seaweedfs-master:9333"]

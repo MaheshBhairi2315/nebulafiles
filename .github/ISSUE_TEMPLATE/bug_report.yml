@@ -1,0 +1,17 @@
+name: Bug report
+description: Report a defect in NebulaFiles
+labels: ["bug", "needs-triage"]
+body:
+  - type: textarea
+    attributes: { label: Description, description: What happened? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Steps to reproduce }
+  - type: textarea
+    attributes: { label: Expected vs actual }
+  - type: input
+    attributes: { label: Version / commit }
+  - type: dropdown
+    attributes:
+      label: Component
+      options: [api-gateway, storage-service, metadata-service, auth-service, protocol-gateway, snapshot-service, replication-service, dashboard, deploy]

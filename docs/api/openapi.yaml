@@ -1,0 +1,22 @@
+openapi: 3.1.0
+info:
+  title: NebulaFiles API
+  version: 0.1.0
+  license: { name: Apache-2.0 }
+servers: [{ url: /api/v1 }]
+paths:
+  /shares:
+    get:
+      summary: List shares
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create share
+      responses: { '201': { description: Created } }
+  /cluster/health:
+    get:
+      summary: Cluster health
+      responses: { '200': { description: OK } }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+security: [{ bearerAuth: [] }]

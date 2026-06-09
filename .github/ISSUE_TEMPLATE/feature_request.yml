@@ -1,0 +1,13 @@
+name: Feature request
+description: Propose a new capability
+labels: ["feature", "needs-triage"]
+body:
+  - type: textarea
+    attributes: { label: Problem / motivation }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Proposed solution }
+  - type: textarea
+    attributes: { label: Acceptance criteria }
+  - type: textarea
+    attributes: { label: Dependencies }

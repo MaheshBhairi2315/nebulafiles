@@ -1,0 +1,19 @@
+name: Release
+on:
+  push: { tags: ['v*'] }
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    strategy:
+      matrix:
+        service: [api-gateway, storage-service, metadata-service, auth-service, protocol-gateway, snapshot-service, replication-service, dashboard]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: ${{ github.actor }}, password: ${{ secrets.GITHUB_TOKEN }} }
+      - uses: docker/build-push-action@v6
+        with:
+          context: services/${{ matrix.service }}
+          push: true
+          tags: ghcr.io/maheshbhairi2315/nebula-files/${{ matrix.service }}:${{ github.ref_name }}

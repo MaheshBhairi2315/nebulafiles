@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/MaheshBhairi2315/nebula-files/security/advisories/new
+    about: Please report vulnerabilities privately.

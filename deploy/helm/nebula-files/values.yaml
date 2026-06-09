@@ -1,0 +1,13 @@
+global:
+  imageRegistry: ghcr.io/maheshbhairi2315/nebula-files
+  imageTag: latest
+apiGateway:
+  replicas: 3
+storage:
+  volumeReplicas: 3
+  volumeSize: 100Gi
+  replicationPolicy: "010"
+postgresql:
+  enabled: true
+monitoring:
+  enabled: true

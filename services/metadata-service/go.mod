@@ -1,0 +1,9 @@
+module github.com/MaheshBhairi2315/nebula-files/services/metadata-service
+
+go 1.22
+
+require (
+	github.com/go-chi/chi/v5 v5.0.12
+	github.com/prometheus/client_golang v1.19.0
+	go.uber.org/zap v1.27.0
+)

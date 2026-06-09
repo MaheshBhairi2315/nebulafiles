@@ -1,0 +1,68 @@
+name: nebula-files
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: nebula
+      POSTGRES_PASSWORD: nebula
+      POSTGRES_DB: nebula
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+
+  seaweedfs-master:
+    image: chrislusf/seaweedfs:latest
+    command: "master -ip=seaweedfs-master"
+    ports: ["9333:9333"]
+
+  seaweedfs-volume:
+    image: chrislusf/seaweedfs:latest
+    command: 'volume -mserver=seaweedfs-master:9333 -ip=seaweedfs-volume -dir=/data'
+    depends_on: [seaweedfs-master]
+    volumes: ["voldata:/data"]
+
+  seaweedfs-filer:
+    image: chrislusf/seaweedfs:latest
+    command: 'filer -master=seaweedfs-master:9333 -ip=seaweedfs-filer'
+    depends_on: [seaweedfs-volume]
+    ports: ["8888:8888"]
+
+  storage-service:
+    build: { context: ../../services/storage-service }
+    environment: { PORT: "9090" }
+    depends_on: [seaweedfs-filer]
+
+  metadata-service:
+    build: { context: ../../services/metadata-service }
+    environment: { PORT: "8081", POSTGRES_DSN: "postgres://nebula:nebula@postgres:5432/nebula?sslmode=disable" }
+    depends_on: [postgres, storage-service]
+
+  auth-service:
+    build: { context: ../../services/auth-service }
+    environment: { PORT: "8082" }
+    depends_on: [postgres]
+
+  api-gateway:
+    build: { context: ../../services/api-gateway }
+    environment: { PORT: "8080" }
+    ports: ["8080:8080"]
+    depends_on: [metadata-service, auth-service]
+
+  dashboard:
+    build: { context: ../../dashboard }
+    environment: { NEXT_PUBLIC_API_URL: "http://localhost:8080/api/v1" }
+    ports: ["3000:3000"]
+    depends_on: [api-gateway]
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes: ["../../monitoring/prometheus:/etc/prometheus"]
+    ports: ["9090:9090"]
+
+  grafana:
+    image: grafana/grafana:latest
+    ports: ["3001:3000"]
+    depends_on: [prometheus]
+
+volumes:
+  pgdata:
+  voldata:

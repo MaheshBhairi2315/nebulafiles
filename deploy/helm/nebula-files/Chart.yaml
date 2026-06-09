@@ -1,0 +1,9 @@
+apiVersion: v2
+name: nebula-files
+description: Distributed file-services platform (SMB/NFS) inspired by Nutanix Files
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/MaheshBhairi2315/nebula-files
+maintainers:
+  - name: MaheshBhairi2315
